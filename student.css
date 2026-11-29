@@ -147,3 +147,9 @@ html[data-theme="dark"] .student-page #answerComposer textarea{background:#111c2
 html[data-theme="dark"] .student-page #answerComposer textarea::placeholder{color:#93a2b8}
 html[data-theme="dark"] .student-page #answerComposer .tiny{color:#bdc9d9}
 html[data-theme="dark"] .student-page .presentation-panel{background:#101722}
+
+
+/* Accessible SVG controls in the live student presentation */
+.student-page .presentation-toolbar button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:7px;transition:background .18s,color .18s}
+.student-page .presentation-toolbar button:hover{background:#ffffff20;color:#c9dcff}
+.student-page .presentation-toolbar .ui-icon{width:17px;height:17px;stroke-width:1.8}
