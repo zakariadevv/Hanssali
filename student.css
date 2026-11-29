@@ -799,72 +799,46 @@ html[data-theme="dark"] #answerComposer .tiny{color:#bdc9d9}
 }
 
 
-/* ANSWER WALL SPACING — compact, consistent answer rhythm */
-.question-display .answer-wall{
+
+/* Student answers: preserve natural letter shaping and readable word spacing.
+   Keep this isolated from the large question prompt typography. */
+#questionDisplay #answerWallSection #answerWall{
+  display:grid!important;
   grid-template-columns:1fr!important;
-  gap:6px!important;
-  row-gap:6px!important;
+  gap:8px!important;
+  row-gap:8px!important;
 }
-.question-display .answer-card,
-.question-display .answer-card:nth-child(3n),
-.question-display .answer-card:nth-child(4n){
-  min-height:44px!important;
-  padding:9px 13px!important;
-  margin:0!important;
-}
-.question-display .answer-card p{
-  margin:0!important;
-  line-height:1.4!important;
-}
-.question-display .answer-card small{
-  margin-top:3px!important;
-  padding-top:5px!important;
-}
-
-
-/* Hard override: compact vertical spacing in the live student answer list */
-#answerWallSection #answerWall{
-  display:flex!important;
-  flex-direction:column!important;
-  gap:2px!important;
-  row-gap:2px!important;
-}
-#answerWallSection #answerWall > .answer-card{
+#questionDisplay #answerWallSection #answerWall > .answer-card{
   display:block!important;
   box-sizing:border-box!important;
   width:100%!important;
+  min-width:0!important;
   min-height:0!important;
   height:auto!important;
   margin:0!important;
-  padding:8px 12px!important;
+  padding:12px 14px!important;
   transform:none!important;
 }
-#answerWallSection #answerWall > .answer-card p{
+#questionDisplay #answerWallSection #answerWall > .answer-card p{
   margin:0!important;
   padding:0!important;
-  line-height:1.35!important;
-}
-#answerWallSection #answerWall > .answer-card small{
-  display:block!important;
-  margin:4px 0 0!important;
-  padding:4px 0 0!important;
-}
-
-
-/* Fix inherited tight tracking from the large question typography */
-#questionDisplay #answerWallSection,
-#questionDisplay #answerWall,
-#questionDisplay #answerWall .answer-card,
-#questionDisplay #answerWall .answer-card p{
+  font-family:Arial,Tahoma,sans-serif!important;
+  font-size:15px!important;
+  font-weight:400!important;
+  line-height:1.7!important;
   letter-spacing:normal!important;
   word-spacing:normal!important;
-}
-#questionDisplay #answerWall .answer-card p{
-  font-family:var(--sans)!important;
-  font-size:14px!important;
-  font-weight:500!important;
-  line-height:1.65!important;
+  font-kerning:normal!important;
+  font-feature-settings:normal!important;
+  font-variant-ligatures:normal!important;
+  unicode-bidi:plaintext;
   text-align:start!important;
   white-space:pre-wrap!important;
   overflow-wrap:anywhere!important;
+}
+#questionDisplay #answerWallSection #answerWall > .answer-card small{
+  display:block!important;
+  margin:6px 0 0!important;
+  padding:6px 0 0!important;
+  letter-spacing:normal!important;
 }
