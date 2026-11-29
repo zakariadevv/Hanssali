@@ -223,3 +223,9 @@ html[data-theme="dark"] .feature-card a{color:#dce8f8;border-color:#53637a}
 @media(max-width:1050px){.feature-strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:70px 6vw 80px}.feature-intro{grid-column:1/-1;padding:0 0 12px}.feature-intro h2 br{display:none}}
 @media(max-width:650px){.feature-strip{grid-template-columns:1fr;padding:55px 22px 65px;gap:10px}.feature-intro h2{font-size:48px}.feature-card{min-height:210px;padding:19px}.feature-symbol{height:58px;font-size:42px}.hero-actions{gap:18px;flex-wrap:wrap}.hero-foot{gap:12px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* HANSALI shared SVG icon language */
+.ui-icon{display:inline-block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.feature-symbol{display:flex;align-items:center;justify-content:center}
+.feature-symbol .ui-icon{width:29px;height:29px;stroke-width:1.6}
