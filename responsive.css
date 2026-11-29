@@ -1,0 +1,231 @@
+/* HANSALI — shared responsive design system
+   Loaded after page stylesheets to normalize legacy overrides without changing app logic. */
+:root{
+  --ui-bg:#f5f6fa;--ui-surface:#fff;--ui-soft:#eef1f6;--ui-ink:#202b3c;
+  --ui-muted:#778293;--ui-border:#dfe4ec;--ui-accent:#789bd1;
+  --ui-radius:14px;--ui-shadow:0 12px 34px rgba(32,43,60,.07);
+  --page-gutter:clamp(14px,3.5vw,48px);
+}
+html{min-width:320px;scrollbar-gutter:stable}
+body{min-width:320px;overflow-x:hidden;background:var(--ui-bg);color:var(--ui-ink)}
+img,video,iframe,svg{max-width:100%}
+button,input,textarea,select{max-width:100%;min-width:0}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed;opacity:.6;transform:none!important}
+input,textarea,select{border-radius:10px}
+textarea{max-width:100%;overflow-wrap:anywhere}
+:where(.btn,.tab,.tool-card,.item-row,.teacher-answer,.answer-card,.saved-session-row,.question-manage-row,.control-rail,.create-panel,.room-banner,.studio-main,.classroom-stage,.answer-composer){min-width:0}
+:where(.btn){min-height:42px;border-radius:10px;gap:10px}
+:where(.btn,.tab,.tool-card,.item-row,.teacher-answer,.answer-card,.saved-session-row,.question-manage-row){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+:where(.muted,.tiny,.panel-index,.mono){overflow-wrap:anywhere}
+:where(.teacher-page,.student-page) .topbar,
+.student-top{min-height:64px;height:auto;padding:10px var(--page-gutter);gap:14px;flex-wrap:wrap}
+.brand{flex-shrink:0}
+.theme-toggle{flex:0 0 auto;border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-ink);border-radius:999px;padding:8px 12px;font:600 11px var(--sans);cursor:pointer}
+:where(.teacher-page,.student-page) .theme-toggle{margin-left:auto}
+:where(.teacher-page,.student-page) .toast{width:min(92vw,520px);text-align:center;border-radius:12px;bottom:max(16px,env(safe-area-inset-bottom))}
+:where(.teacher-page,.student-page) :focus-visible{outline:2px solid #789bd1;outline-offset:3px}
+
+/* Teacher workspace */
+.teacher-shell{width:min(100%,1500px);padding:clamp(22px,4vw,54px) var(--page-gutter) 80px}
+.studio-heading{gap:20px;flex-wrap:wrap}
+.studio-heading h1{font-size:clamp(42px,6vw,76px);line-height:.95}
+.create-panel,.saved-sessions,.control-rail,.studio-main,.tool-card,.item-row,.teacher-answer,.question-layout-controls,.question-manage-row,.saved-session-row{
+  border:1px solid var(--ui-border);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)
+}
+.create-panel{background:var(--ui-soft);padding:clamp(20px,3vw,36px);grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)}
+.create-panel h2,.room-banner h2{overflow-wrap:anywhere}
+.saved-sessions{background:var(--ui-soft);padding:clamp(18px,2.5vw,28px)}
+.room-banner{border-radius:var(--ui-radius);padding:clamp(20px,3vw,32px);flex-wrap:wrap}
+.room-share{max-width:100%;align-items:flex-start}
+.room-share .btn{width:100%}
+.control-grid{grid-template-columns:minmax(220px,260px) minmax(0,1fr);align-items:start;gap:18px}
+.control-rail{border-radius:var(--ui-radius);background:var(--ui-soft);position:sticky;top:14px}
+.studio-main{background:var(--ui-surface);overflow:hidden}
+.tool-tabs{background:var(--ui-soft);flex-wrap:nowrap;scrollbar-width:thin}
+.tab{min-height:48px;padding:13px clamp(12px,1.5vw,20px);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tool-panel{padding:clamp(16px,2.3vw,28px)}
+.publish-tools{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.tool-card{border-radius:12px;background:var(--ui-soft);gap:12px}
+.tool-card textarea,.tool-card input:not([type=file]){border-radius:9px}
+.tool-card input[type=file]{width:100%;font-size:11px}
+.item-row{background:var(--ui-soft);flex-wrap:wrap;border-radius:10px}
+.item-row span{min-width:0;overflow-wrap:anywhere}
+.teacher-answer-wall{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.teacher-answer{border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-soft);overflow-wrap:anywhere}
+.question-form,.question-layout-controls{max-width:100%}
+.question-manage-row{border-radius:12px;min-width:0}
+.question-manage-actions{display:flex;flex-wrap:wrap;gap:8px}
+.question-manage-actions button,.saved-session-actions button{max-width:100%;border-radius:9px;min-height:36px}
+.saved-session-row{background:var(--ui-surface);border-radius:12px;min-width:0}
+.saved-session-info{min-width:0}
+.saved-session-actions{flex-wrap:wrap}
+
+/* Slide editor: preserve useful canvas area and prevent side-panel overflow */
+.canvas-editor{width:100%;min-width:0;border:1px solid var(--ui-border);border-radius:14px;overflow:hidden}
+.ce-workspace{min-width:0}
+.ce-middle,.ce-properties,.ce-prop-body{min-width:0}
+.ce-canvas-wrap{max-width:100%}
+.ce-canvas{max-width:100%;height:auto}
+.ce-ribbon{min-width:0}
+.ce-ribbon-group{min-width:0}
+.ce-ribbon button,.ce-top button,.ce-slidebar button{border-radius:8px;min-height:34px}
+.ce-properties{overflow:hidden}
+.ce-prop-body{overflow:auto}
+.ce-field input,.ce-field textarea,.ce-field select{max-width:100%;min-width:0}
+.ce-slides{max-width:100%;overscroll-behavior-x:contain}
+
+/* Student join and classroom */
+.student-page{background:var(--ui-bg)}
+.student-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ui-bg) 92%,transparent);backdrop-filter:blur(14px)}
+.join-screen{width:min(100%,1200px);padding:clamp(30px,6vw,80px) var(--page-gutter);gap:clamp(28px,6vw,80px)}
+.join-copy,.join-art{min-width:0}
+.join-art{border-radius:var(--ui-radius);min-height:300px}
+.join-copy form{width:100%;max-width:420px}
+.classroom-screen{width:min(100%,1600px);padding:clamp(12px,2vw,28px) var(--page-gutter) 70px}
+.classroom-stage{min-width:0;border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:var(--ui-surface);box-shadow:var(--ui-shadow);overflow:hidden}
+.stage-meta{gap:12px;flex-wrap:wrap;align-items:center}
+.stage-meta>*{min-width:0;overflow-wrap:anywhere}
+.stage-content{min-width:0;gap:clamp(12px,2vw,24px)}
+.teacher-content,.presentation-panel,.question-display{min-width:0;max-width:100%}
+.content-text{max-width:100%;overflow-wrap:anywhere;word-break:normal;letter-spacing:-.035em}
+.content-image,.content-video,.content-embed{max-width:100%;height:auto}
+.content-video{max-height:70vh}
+.presentation-panel{border-radius:12px;overflow:hidden}
+.presentation-frame,.presentation-frame iframe{width:100%;max-width:100%;min-width:0}
+.question-display{overflow-wrap:anywhere;word-break:normal;letter-spacing:-.025em}
+.question-prompt{max-width:100%;line-height:1.25;overflow-wrap:anywhere;white-space:pre-wrap}
+.answer-wall-section{min-width:0}
+.answer-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:stretch;gap:12px}
+.answer-card{width:100%;max-width:none;min-width:0;border:1px solid var(--ui-border);border-radius:12px;box-shadow:0 6px 20px rgba(32,43,60,.06);transform:none!important;overflow-wrap:anywhere}
+.answer-card p{font-family:var(--sans);font-size:clamp(14px,1.3vw,16px);line-height:1.7;letter-spacing:normal;word-spacing:normal;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.answer-composer{width:min(100%,1000px);max-width:100%;border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:var(--ui-soft);box-shadow:var(--ui-shadow)}
+.answer-composer form{min-width:0}
+.answer-composer textarea{width:100%;min-height:100px;border:1px solid var(--ui-border);border-radius:10px;line-height:1.7;letter-spacing:normal;word-spacing:normal;unicode-bidi:plaintext}
+.composer-bottom{flex-wrap:wrap}
+.composer-bottom .btn{min-width:140px}
+
+/* Dark theme — one coherent set of surfaces */
+html[data-theme="dark"]{
+  --ui-bg:#111827;--ui-surface:#1b2638;--ui-soft:#202f45;--ui-ink:#edf2fa;
+  --ui-muted:#aab8ca;--ui-border:#35465e;--ui-shadow:0 12px 34px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .student-page{background:var(--ui-bg);color:var(--ui-ink)}
+html[data-theme="dark"] :where(.teacher-page,.student-page) .theme-toggle,
+html[data-theme="dark"] .studio-main,
+html[data-theme="dark"] .classroom-stage,
+html[data-theme="dark"] .studio-main .tool-panel,
+html[data-theme="dark"] .tool-tabs,
+html[data-theme="dark"] .teacher-answer,
+html[data-theme="dark"] .item-row,
+html[data-theme="dark"] .saved-session-row,
+html[data-theme="dark"] .tool-card,
+html[data-theme="dark"] .create-panel,
+html[data-theme="dark"] .saved-sessions,
+html[data-theme="dark"] .control-rail,
+html[data-theme="dark"] .answer-composer,
+html[data-theme="dark"] .answer-card,
+html[data-theme="dark"] .question-display .answer-wall-section{
+  background:var(--ui-surface);color:var(--ui-ink);border-color:var(--ui-border)
+}
+html[data-theme="dark"] :where(.teacher-page,.student-page) input,
+html[data-theme="dark"] :where(.teacher-page,.student-page) textarea,
+html[data-theme="dark"] :where(.teacher-page,.student-page) select,
+html[data-theme="dark"] .ce-field input,
+html[data-theme="dark"] .ce-field textarea,
+html[data-theme="dark"] .ce-field select{
+  background:#111c2d;color:var(--ui-ink);border-color:#465570
+}
+html[data-theme="dark"] :where(.teacher-page,.student-page) input::placeholder,
+html[data-theme="dark"] :where(.teacher-page,.student-page) textarea::placeholder{color:#94a3b8}
+html[data-theme="dark"] .answer-card p,
+html[data-theme="dark"] .teacher-answer p,
+html[data-theme="dark"] .question-manage-copy strong,
+html[data-theme="dark"] .saved-session-info strong{color:var(--ui-ink)}
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .tiny,
+html[data-theme="dark"] .panel-index,
+html[data-theme="dark"] .student-top .mono,
+html[data-theme="dark"] .stage-meta{color:var(--ui-muted)}
+html[data-theme="dark"] .question-display .answer-card,
+html[data-theme="dark"] .question-display .answer-card:nth-child(3n),
+html[data-theme="dark"] .question-display .answer-card:nth-child(4n){background:var(--ui-soft)!important;border-color:var(--ui-border)}
+html[data-theme="dark"] .answer-composer textarea{background:#111c2d;color:var(--ui-ink);border-color:var(--ui-border)}
+html[data-theme="dark"] .answer-composer .btn{background:#d4e2f7;color:#17243a}
+
+/* Tablet */
+@media(max-width:1000px){
+  .control-grid{grid-template-columns:minmax(0,1fr)}
+  .control-rail{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+  .rail-head,.rail-divider,.theme-mini{grid-column:1/-1}
+  .publish-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ce-workspace{grid-template-columns:54px minmax(0,1fr)}
+  .ce-properties{grid-column:1/-1;border-left:0;border-top:1px solid var(--ui-border)}
+  .ce-prop-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+}
+@media(max-width:700px){
+  .teacher-shell{padding:24px 14px 56px}
+  .studio-heading{align-items:flex-start}
+  .studio-heading h1{font-size:clamp(40px,12vw,58px)}
+  .create-panel{grid-template-columns:minmax(0,1fr);gap:18px}
+  .create-panel form{max-width:none}
+  .room-banner{align-items:flex-start;flex-direction:column}
+  .room-share{width:100%}
+  .control-rail{grid-template-columns:minmax(0,1fr);padding:16px}
+  .publish-tools{grid-template-columns:minmax(0,1fr)}
+  .tool-panel{padding:14px}
+  .tool-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+  .tool-tabs .tab{white-space:normal;padding:11px 6px;font-size:10px;line-height:1.25}
+  .question-manage-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .question-manage-actions button{width:100%;font-size:11px;padding:8px 5px}
+  .saved-session-row{align-items:stretch;flex-direction:column}
+  .saved-session-actions{width:100%}
+  .saved-session-actions .btn{flex:1;min-width:0}
+  .ce-top{height:auto;min-height:48px;flex-wrap:wrap;padding:8px;gap:8px}
+  .ce-top-actions{flex-wrap:wrap}
+  .ce-ribbon{gap:7px;padding:8px}
+  .ce-ribbon-group{gap:4px}
+  .ce-ribbon-group>span{display:none}
+  .ce-ribbon button{padding:7px 8px;font-size:10px}
+  .ce-workspace{grid-template-columns:44px minmax(0,1fr);min-height:0}
+  .ce-tools{padding:7px 2px}
+  .ce-tools button{width:39px;max-width:100%;height:44px}
+  .ce-middle{padding:12px 5px}
+  .ce-prop-body{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:9px}
+  .ce-slidebar{padding:10px}
+  .ce-slidebar-head{align-items:flex-start;gap:8px}
+  .ce-slidebar-head>div{display:flex;flex-wrap:wrap;justify-content:flex-end}
+  .ce-slide-thumb{width:100px;flex-basis:100px}
+  .join-screen{grid-template-columns:minmax(0,1fr);padding:35px var(--page-gutter);gap:26px}
+  .join-copy h1{font-size:clamp(52px,15vw,78px)}
+  .join-art{height:300px;min-height:260px}
+  .classroom-screen{padding:12px 10px 48px}
+  .classroom-stage{padding:12px;min-height:0}
+  .stage-content{padding:16px 0;min-height:0;flex-direction:column}
+  .teacher-content{min-height:180px}
+  .presentation-panel,.presentation-panel.floating{width:100%;min-height:220px;flex:1 1 auto}
+  .presentation-frame,.presentation-frame iframe{min-height:220px}
+  .question-display{width:100%;min-height:100px;padding:14px 8px;font-size:clamp(22px,6vw,34px)}
+  .answer-wall{grid-template-columns:minmax(0,1fr)}
+  .answer-composer{padding:14px;margin-top:20px}
+  .wall-heading,.composer-heading{gap:10px;flex-wrap:wrap}
+  .student-top{gap:8px}
+  .student-top .mono{font-size:8px}
+}
+@media(max-width:420px){
+  .topbar,.student-top{padding-left:12px;padding-right:12px}
+  .brand{font-size:18px}
+  .brand-mark{width:27px;height:27px}
+  .theme-toggle{font-size:10px;padding:7px 9px}
+  .tool-tabs .tab .ui-icon{display:none}
+  .ce-prop-body{grid-template-columns:minmax(0,1fr)}
+  .ce-prop-section,.ce-format-row,.ce-layer-actions,.ce-delete,.ce-bg-presets,.ce-action-wide{grid-column:1}
+  .ce-tools button{width:36px;height:42px}
+  .join-art{height:250px}
+  .room-banner h2{font-size:clamp(24px,8vw,35px)}
+  .composer-bottom .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
