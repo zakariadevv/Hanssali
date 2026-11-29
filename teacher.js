@@ -89,12 +89,17 @@ async function refresh() {
 async function mediaUrl(path){const {data,error}=await supabase.storage.from(MEDIA_BUCKET).createSignedUrl(path,3600);if(error)throw error;return data.signedUrl;}
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function escapeAttr(s=""){return escapeHtml(s);}
+function scheduleTeacherRefresh(){
+ if(teacherRefreshDebounce)clearTimeout(teacherRefreshDebounce);
+ teacherRefreshDebounce=setTimeout(()=>{if(classroom)refresh().catch(()=>{});},100);
+}
 function ensureAnswerPolling(){
  if(!classroom)return;
- if(teacherRealtimeChannel){supabase.removeChannel(teacherRealtimeChannel);teacherRealtimeChannel=null;}
- // Fast polling fallback: direct postgres_changes is not enabled for anonymous room clients.
+ if(teacherRealtimeChannel)supabase.removeChannel(teacherRealtimeChannel);
+ teacherRealtimeChannel=supabase.channel("room:"+classroom.id).on("broadcast",{event:"classroom_update"},scheduleTeacherRefresh).subscribe();
+ // Slow safety check only; normal updates arrive through Broadcast.
  if(answerRefreshTimer)clearInterval(answerRefreshTimer);
- answerRefreshTimer=setInterval(()=>{if(classroom)refresh().catch(()=>{});},1200);
+ answerRefreshTimer=setInterval(()=>{if(classroom)refresh().catch(()=>{});},15000);
 }
 async function loadRoom(room){classroom=room;localStorage.setItem("hansali_classroom_id",room.id);saveSession(room,teacherToken);$("noClassroom").classList.add("hidden");$("classroomPanel").classList.remove("hidden");$("roomLinkText").textContent="";showStudio();await refresh();canvasEditor.loadDocument(activeCanvasDocument);ensureAnswerPolling();}
 $("createRoomForm").addEventListener("submit",async e=>{e.preventDefault();try{const r=await teacherCall("create_classroom",{title:$("roomTitle").value});teacherToken=r.teacherToken;localStorage.setItem("hansali_teacher_token",teacherToken);saveSession(r.classroom,teacherToken);await loadRoom(r.classroom);toast("Classroom created.");}catch(err){toast(err.message);}});
