@@ -153,3 +153,267 @@ html[data-theme="dark"] .student-page .presentation-panel{background:#101722}
 .student-page .presentation-toolbar button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:7px;transition:background .18s,color .18s}
 .student-page .presentation-toolbar button:hover{background:#ffffff20;color:#c9dcff}
 .student-page .presentation-toolbar .ui-icon{width:17px;height:17px;stroke-width:1.8}
+
+
+/* HANSALI student answer space — one consistent visual system */
+.stage-content:has(#questionDisplay:not(.hidden)){
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:clamp(14px,2.2vh,22px);
+}
+.stage-content:has(#questionDisplay:not(.hidden)) .teacher-content:has(.stage-placeholder){
+  display:none;
+}
+.stage-content:has(#questionDisplay:not(.hidden)) .question-display{
+  flex:0 0 auto;
+  width:100%;
+  min-height:0;
+  padding:8px 0 0;
+  gap:18px;
+}
+.stage-content:has(#questionDisplay:not(.hidden)) .question-display .question-prompt{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:8px 12px;
+  color:var(--navy);
+  font-family:var(--sans);
+  font-size:clamp(30px,4.2vw,58px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.055em;
+}
+
+/* Matching answer list and answer composer surfaces */
+.question-display .answer-wall-section,
+#answerComposer.answer-composer{
+  width:min(1040px,100%);
+  max-width:1040px;
+  box-sizing:border-box;
+  margin-left:auto;
+  margin-right:auto;
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:22px;
+  background:rgba(248,246,239,.82);
+  box-shadow:0 18px 50px rgba(28,39,58,.09),inset 0 1px 0 rgba(255,255,255,.84);
+  backdrop-filter:blur(20px) saturate(145%);
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+.question-display .answer-wall-section{
+  padding:18px 20px;
+  max-height:min(34vh,320px);
+  overflow:auto;
+}
+.question-display .wall-heading,
+#answerComposer .composer-heading{
+  align-items:center;
+  margin:0 0 14px;
+  padding:0 2px 11px;
+  border-bottom:1px solid rgba(32,43,60,.10);
+  color:#778293;
+  font:9px var(--mono);
+  letter-spacing:.09em;
+}
+.question-display .wall-heading span:last-child{
+  padding:5px 9px;
+  border-radius:99px;
+  background:rgba(120,155,209,.16);
+  color:#526f9e;
+  font:9px var(--mono);
+}
+.question-display .answer-wall{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+  align-items:stretch;
+  gap:10px;
+  min-height:0;
+}
+.question-display .answer-card{
+  min-width:0;
+  max-width:none;
+  min-height:72px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:9px;
+  padding:15px 16px;
+  border:1px solid rgba(42,57,79,.10);
+  border-radius:15px;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 5px 16px rgba(26,42,68,.055);
+  transform:none;
+  animation:answerCardEnter .32s ease both;
+}
+.question-display .answer-card:nth-child(3n),
+.question-display .answer-card:nth-child(4n){
+  background:rgba(255,255,255,.78);
+}
+.question-display .answer-card p{
+  margin:0;
+  color:#202b3c;
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:550;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.question-display .answer-card small{
+  width:max-content;
+  max-width:100%;
+  margin:0;
+  padding:4px 8px;
+  border-radius:99px;
+  background:rgba(120,155,209,.13);
+  color:#61799f;
+  font:9px var(--mono);
+}
+.question-display .answer-card.highlight{
+  border-color:rgba(120,155,209,.62);
+  box-shadow:0 0 0 2px rgba(120,155,209,.10),0 8px 22px rgba(26,42,68,.08);
+}
+
+/* Composer aligns exactly with the answer list */
+#answerComposer.answer-composer{
+  left:50%;
+  bottom:clamp(12px,2.5vh,26px);
+  transform:translateX(-50%);
+  width:min(1040px,calc(100vw - 8vw));
+  max-width:1040px;
+  margin:0;
+  padding:16px 18px 13px;
+}
+#answerComposer .composer-heading{
+  margin:0 2px 11px;
+}
+#answerComposer form{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+}
+#answerComposer textarea{
+  display:block;
+  width:100%;
+  min-height:54px;
+  max-height:112px;
+  box-sizing:border-box;
+  padding:14px 16px;
+  border:1px solid rgba(42,57,79,.12);
+  border-radius:15px;
+  outline:none;
+  resize:vertical;
+  background:rgba(255,255,255,.82);
+  color:#202b3c;
+  font:14px/1.5 var(--sans);
+  box-shadow:inset 0 1px 3px rgba(20,35,55,.035);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+#answerComposer textarea:focus{
+  border-color:rgba(120,155,209,.62);
+  background:rgba(255,255,255,.96);
+  box-shadow:0 0 0 3px rgba(120,155,209,.13);
+}
+#answerComposer textarea::placeholder{color:#929baa}
+#answerComposer .composer-bottom{margin:0;display:flex;align-items:center}
+#answerComposer .btn{
+  min-height:52px;
+  padding:0 21px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(115deg,#789bd1 0%,#aebbd1 48%,#d9b5d2 100%);
+  color:#202b3c;
+  font:700 12px var(--sans);
+  white-space:nowrap;
+  box-shadow:0 8px 22px rgba(120,155,209,.20);
+  transition:transform .2s,box-shadow .2s;
+}
+#answerComposer .btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 11px 25px rgba(120,155,209,.25);
+}
+#answerComposer .tiny{
+  grid-column:1/-1;
+  margin:0 3px;
+  color:#778293;
+  font-size:10px;
+}
+.classroom-screen{padding-bottom:205px}
+
+/* Dark mode keeps the same hierarchy and surfaces */
+html[data-theme="dark"] .stage-content:has(#questionDisplay:not(.hidden)) .question-display .question-prompt{color:#edf2fa}
+html[data-theme="dark"] .question-display .answer-wall-section,
+html[data-theme="dark"] #answerComposer.answer-composer{
+  background:rgba(27,38,56,.90);
+  border-color:#43516a;
+  box-shadow:0 18px 50px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .question-display .wall-heading,
+html[data-theme="dark"] #answerComposer .composer-heading{
+  color:#bdc9d9;
+  border-bottom-color:rgba(220,232,248,.12);
+}
+html[data-theme="dark"] .question-display .wall-heading span:last-child{
+  background:#344966;
+  color:#dce8f8;
+}
+html[data-theme="dark"] .question-display .answer-card,
+html[data-theme="dark"] .question-display .answer-card:nth-child(3n),
+html[data-theme="dark"] .question-display .answer-card:nth-child(4n){
+  background:rgba(38,54,77,.94);
+  border-color:#465570;
+}
+html[data-theme="dark"] .question-display .answer-card p{color:#f1f5fb}
+html[data-theme="dark"] .question-display .answer-card small{
+  background:#344966;
+  color:#dce8f8;
+}
+html[data-theme="dark"] #answerComposer textarea{
+  background:#111c2d;
+  border-color:#465570;
+  color:#f1f5fb;
+}
+html[data-theme="dark"] #answerComposer textarea:focus{
+  background:#16243a;
+  border-color:#8fb5ec;
+  box-shadow:0 0 0 3px rgba(143,181,236,.14);
+}
+html[data-theme="dark"] #answerComposer textarea::placeholder{color:#93a2b8}
+html[data-theme="dark"] #answerComposer .tiny{color:#bdc9d9}
+html[data-theme="dark"] #answerComposer .btn{
+  background:linear-gradient(115deg,#8fb5ec,#c4cde0 55%,#e2bfdc);
+  color:#17243a;
+}
+
+@media(max-width:750px){
+  .stage-content:has(#questionDisplay:not(.hidden)){gap:12px}
+  .stage-content:has(#questionDisplay:not(.hidden)) .question-display{padding:4px 0 0}
+  .stage-content:has(#questionDisplay:not(.hidden)) .question-display .question-prompt{
+    padding:8px 4px;
+    font-size:clamp(25px,6vw,38px);
+  }
+  .question-display .answer-wall-section{
+    width:100%;
+    max-height:30vh;
+    padding:13px;
+    border-radius:18px;
+  }
+  .question-display .answer-wall{grid-template-columns:1fr;gap:8px}
+  .question-display .answer-card{min-height:58px;padding:12px 13px}
+  #answerComposer.answer-composer{
+    width:calc(100vw - 20px);
+    bottom:10px;
+    padding:11px;
+    border-radius:18px;
+  }
+  #answerComposer .composer-heading{font-size:8px;margin:0 3px 8px}
+  #answerComposer form{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+  #answerComposer textarea{min-height:48px;max-height:92px;padding:11px 12px;font-size:13px}
+  #answerComposer .btn{min-height:46px;padding:0 13px;font-size:11px}
+  #answerComposer .tiny{font-size:10px}
+  .classroom-screen{padding-bottom:170px}
+}
+@media(prefers-reduced-motion:reduce){
+  .question-display .answer-card{animation:none}
+  #answerComposer .btn{transition:none}
+}
