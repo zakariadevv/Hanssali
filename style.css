@@ -229,3 +229,37 @@ html[data-theme="dark"] .feature-card a{color:#dce8f8;border-color:#53637a}
 .ui-icon{display:inline-block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .feature-symbol{display:flex;align-items:center;justify-content:center}
 .feature-symbol .ui-icon{width:29px;height:29px;stroke-width:1.6}
+
+
+/* HOMEPAGE — guided classroom journey */
+.how-section{max-width:1440px;margin:0 auto;padding:10px 9vw 105px}
+.how-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:0 0 30px;border-bottom:1px solid var(--line)}
+.how-heading h2{font-size:clamp(42px,5.4vw,70px);line-height:.94;letter-spacing:-.08em;margin:18px 0 0}
+.how-heading h2 em,.home-cta h2 em{font-family:Georgia,serif;font-weight:400;font-style:italic;background:linear-gradient(110deg,#719bd7,#aeb8c9 48%,#d6aecd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how-heading>p{max-width:340px;margin:0 0 5px;color:#687485;font-size:13px;line-height:1.85}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:18px 0 62px}
+.how-step{position:relative;min-height:245px;padding:23px 22px 19px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffffa8,#ffffff45);display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s,border-color .22s,box-shadow .22s}
+.how-step:hover{transform:translateY(-4px);border-color:#9aafd0;box-shadow:0 18px 38px #253b5b0c}
+.how-step-no{font:10px var(--mono);color:#8d9bb0}
+.how-step-icon{width:48px;height:48px;margin:25px 0 12px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:#789bd1;background:#ffffff8c}
+.how-step-icon .ui-icon{width:23px;height:23px}
+.how-step h3{font-size:19px;letter-spacing:-.045em;margin:4px 0 8px}
+.how-step p{max-width:290px;color:#6b7788;font-size:12px;line-height:1.8;margin:0 0 22px}
+.how-step-foot{margin-top:auto;font:8px var(--mono);letter-spacing:.12em;color:#8b96a5}
+.home-cta{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:35px 38px;background:linear-gradient(115deg,#e8eef6,#ece6ee 68%,#efeee9)}
+.home-cta>div:first-child>span{font:9px var(--mono);letter-spacing:.12em;color:#74849a}
+.home-cta h2{font-size:clamp(34px,4vw,51px);line-height:.98;letter-spacing:-.07em;margin:15px 0 0}
+.home-cta-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+html[data-theme="dark"] .how-heading>p,html[data-theme="dark"] .how-step p{color:#b5c1d1}
+html[data-theme="dark"] .how-heading{border-color:#354258}
+html[data-theme="dark"] .how-step{background:linear-gradient(145deg,#1b293d,#182437);border-color:#354258}
+html[data-theme="dark"] .how-step:hover{border-color:#7188aa;box-shadow:0 18px 38px #0003}
+html[data-theme="dark"] .how-step h3{color:#f1f5fb}
+html[data-theme="dark"] .how-step-no,html[data-theme="dark"] .how-step-foot{color:#aebbd0}
+html[data-theme="dark"] .how-step-icon{background:#26364d;border-color:#465570;color:#b7cff3}
+html[data-theme="dark"] .home-cta{background:linear-gradient(115deg,#202d42,#302b3d 70%,#242d3a)}
+html[data-theme="dark"] .home-cta>div:first-child>span{color:#bdc9d9}
+html[data-theme="dark"] .home-cta h2{color:#f1f5fb}
+@media(max-width:950px){.how-section{padding:0 6vw 80px}.home-cta{align-items:flex-start;flex-direction:column}.home-cta-actions{padding-top:4px}}
+@media(max-width:650px){.how-section{padding:0 22px 65px}.how-heading{align-items:flex-start;flex-direction:column;gap:18px}.how-heading h2{font-size:48px}.how-steps{grid-template-columns:1fr;gap:10px;padding:14px 0 40px}.how-step{min-height:205px;padding:19px}.how-step-icon{margin:18px 0 10px}.home-cta{padding:27px 22px}.home-cta h2{font-size:39px}.home-cta-actions{align-items:flex-start;flex-direction:column;gap:17px}}
+@media(prefers-reduced-motion:reduce){.how-step,.feature-card{transition:none}}
