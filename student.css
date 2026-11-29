@@ -797,3 +797,26 @@ html[data-theme="dark"] #answerComposer .tiny{color:#bdc9d9}
   #answerComposer textarea{min-height:48px;padding:11px 12px}
   #answerComposer .btn{min-height:46px;padding:0 13px}
 }
+
+
+/* ANSWER WALL SPACING — compact, consistent answer rhythm */
+.question-display .answer-wall{
+  grid-template-columns:1fr!important;
+  gap:6px!important;
+  row-gap:6px!important;
+}
+.question-display .answer-card,
+.question-display .answer-card:nth-child(3n),
+.question-display .answer-card:nth-child(4n){
+  min-height:44px!important;
+  padding:9px 13px!important;
+  margin:0!important;
+}
+.question-display .answer-card p{
+  margin:0!important;
+  line-height:1.4!important;
+}
+.question-display .answer-card small{
+  margin-top:3px!important;
+  padding-top:5px!important;
+}
