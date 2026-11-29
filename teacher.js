@@ -91,21 +91,10 @@ function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","
 function escapeAttr(s=""){return escapeHtml(s);}
 function ensureAnswerPolling(){
  if(!classroom)return;
- if(teacherRealtimeChannel)supabase.removeChannel(teacherRealtimeChannel);
- teacherRealtimeChannel=supabase.channel("teacher-room-"+classroom.id)
-  .on("postgres_changes",{event:"*",schema:"public",table:"classrooms",filter:"id=eq."+classroom.id},scheduleTeacherRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"classroom_content",filter:"classroom_id=eq."+classroom.id},scheduleTeacherRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"questions",filter:"classroom_id=eq."+classroom.id},scheduleTeacherRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"answer_wall_items",filter:"classroom_id=eq."+classroom.id},scheduleTeacherRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"participants",filter:"room_id=eq."+classroom.id},scheduleTeacherRefresh)
-  .subscribe();
- // Slow safety refresh only; normal updates arrive through Realtime immediately.
+ if(teacherRealtimeChannel){supabase.removeChannel(teacherRealtimeChannel);teacherRealtimeChannel=null;}
+ // Fast polling fallback: direct postgres_changes is not enabled for anonymous room clients.
  if(answerRefreshTimer)clearInterval(answerRefreshTimer);
- answerRefreshTimer=setInterval(()=>{if(classroom)refresh().catch(()=>{});},20000);
-}
-function scheduleTeacherRefresh(){
- if(teacherRefreshDebounce)clearTimeout(teacherRefreshDebounce);
- teacherRefreshDebounce=setTimeout(()=>{if(classroom)refresh().catch(()=>{});},250);
+ answerRefreshTimer=setInterval(()=>{if(classroom)refresh().catch(()=>{});},1200);
 }
 async function loadRoom(room){classroom=room;localStorage.setItem("hansali_classroom_id",room.id);saveSession(room,teacherToken);$("noClassroom").classList.add("hidden");$("classroomPanel").classList.remove("hidden");$("roomLinkText").textContent="";showStudio();await refresh();canvasEditor.loadDocument(activeCanvasDocument);ensureAnswerPolling();}
 $("createRoomForm").addEventListener("submit",async e=>{e.preventDefault();try{const r=await teacherCall("create_classroom",{title:$("roomTitle").value});teacherToken=r.teacherToken;localStorage.setItem("hansali_teacher_token",teacherToken);saveSession(r.classroom,teacherToken);await loadRoom(r.classroom);toast("Classroom created.");}catch(err){toast(err.message);}});
