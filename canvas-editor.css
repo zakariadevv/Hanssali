@@ -123,3 +123,20 @@ html[data-theme="dark"] .ce-format-row button{background:#29374c;color:#eaf1fb;b
 html[data-theme="dark"] .ce-format-row button.on{background:#344966;color:#fff;border-color:#8aa9df}
 @media(max-width:850px){.ce-ribbon{gap:8px}.ce-workspace{grid-template-columns:52px minmax(0,1fr)}.ce-properties{grid-column:1/-1}.ce-prop-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.ce-prop-section,.ce-format-row,.ce-layer-actions,.ce-delete,.ce-bg-presets,.ce-action-wide{grid-column:1/-1}}
 @media(max-width:560px){.ce-top{height:auto;min-height:48px;gap:7px;flex-wrap:wrap;padding:8px}.ce-brand{font-size:9px}.ce-top-actions{gap:4px}.ce-top-actions>span{display:none}.ce-ribbon{padding:8px;gap:7px}.ce-ribbon-group{gap:4px}.ce-ribbon-group>span{display:none}.ce-ribbon button{padding:6px;font-size:9px}.ce-workspace{grid-template-columns:45px minmax(0,1fr);min-height:0}.ce-tools{padding:7px 2px}.ce-tools button{width:39px;height:44px}.ce-tools-label{font-size:7px}.ce-middle{padding:14px 5px}.ce-prop-body{padding:10px;gap:9px}.ce-slidebar{padding:10px}.ce-slidebar-head{gap:8px;align-items:flex-start}.ce-slidebar-head>div{display:flex;flex-wrap:wrap;justify-content:flex-end}.ce-slidebar-head button{padding:6px;font-size:8px}.ce-slide-thumb{width:105px;flex-basis:105px}}
+
+
+/* Unified HANSALI SVG icon system */
+.ce-icon{display:inline-block;width:16px;height:16px;flex:0 0 16px;vertical-align:middle;color:currentColor;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ce-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ce-tools button .ce-icon{width:21px;height:21px;flex-basis:21px;stroke-width:1.7}
+.ce-tools button small{line-height:1.1}
+.ce-ribbon button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ce-ribbon button .ce-icon{width:14px;height:14px;flex-basis:14px}
+.ce-top-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ce-top-actions button .ce-icon{width:15px;height:15px}
+.ce-top-actions .ce-save .ce-icon{width:14px;height:14px}
+.ce-slidebar-head button{display:inline-flex;align-items:center;gap:5px}
+.ce-slidebar-head button .ce-icon{width:13px;height:13px;flex-basis:13px}
+.ce-tools button.active .ce-icon{color:var(--blue)}
+html[data-theme="dark"] .ce-icon{color:currentColor}
+@media(max-width:560px){.ce-ribbon button .ce-icon{width:13px;height:13px;flex-basis:13px}.ce-top-actions .ce-save span{display:none}}
