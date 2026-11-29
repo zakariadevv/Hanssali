@@ -104,7 +104,7 @@ function renderQuestion(q,r){
  if(q&&!q.is_hidden){
   qBox.classList.remove("hidden");qBox.innerHTML="";
   const prompt=document.createElement("div");prompt.className="question-prompt";prompt.textContent=q.prompt;qBox.append(prompt);
-  wallSection.classList.toggle("hidden",!q.show_answers);
+  wallSection.classList.toggle("hidden",q.show_answers!==true);
   qBox.append(wallSection);
   composer.classList.toggle("hidden",!q.is_open||!r.submissions_enabled||!r.participation_enabled);
   $("answerText").disabled=!q.allow_text;
