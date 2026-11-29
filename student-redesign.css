@@ -313,3 +313,98 @@ html[data-theme="dark"] .student-page .question-display .answer-card p{
     padding-bottom:220px;
   }
 }
+
+
+/* Answer cloud: loose, dense typography — no cards or boxes */
+.student-page #answerWallSection.answer-wall-section{
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:18px auto 0;
+  padding:14px 18px 22px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.student-page #answerWallSection .wall-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 10px;
+  padding:0 0 8px;
+  border:0;
+  color:var(--st-muted);
+  font-size:10px;
+}
+.student-page #answerWallSection #answerWall.answer-wall{
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center!important;
+  justify-content:space-around!important;
+  gap:3px 18px!important;
+  width:100%;
+}
+.student-page #answerWallSection #answerWall > .answer-card{
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  align-items:center;
+  width:auto!important;
+  max-width:min(100%,520px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:2px 4px!important;
+  padding:5px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  animation:none!important;
+  overflow:visible!important;
+}
+.student-page #answerWallSection #answerWall > .answer-card:nth-child(5n+1){margin-inline-start:2%!important}
+.student-page #answerWallSection #answerWall > .answer-card:nth-child(5n+2){margin-inline-end:5%!important}
+.student-page #answerWallSection #answerWall > .answer-card:nth-child(5n+3){margin-inline-start:7%!important}
+.student-page #answerWallSection #answerWall > .answer-card:nth-child(5n+4){margin-inline-end:2%!important}
+.student-page #answerWallSection #answerWall > .answer-card:nth-child(3n){transform:rotate(-.35deg)!important}
+.student-page #answerWallSection #answerWall > .answer-card:nth-child(4n){transform:rotate(.3deg)!important}
+.student-page #answerWallSection #answerWall > .answer-card p{
+  margin:0!important;
+  padding:0!important;
+  color:var(--st-ink)!important;
+  font:500 clamp(14px,1.35vw,18px)/1.55 Arial,Tahoma,sans-serif!important;
+  letter-spacing:normal!important;
+  word-spacing:normal!important;
+  text-align:start!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  unicode-bidi:plaintext;
+}
+.student-page #answerWallSection #answerWall > .answer-card small{
+  display:inline-block!important;
+  margin:0 8px!important;
+  padding:0!important;
+  border:0!important;
+  color:var(--st-muted)!important;
+  font:10px/1.4 Arial,Tahoma,sans-serif!important;
+}
+.student-page #answerWallSection #answerWall > .answer-card.highlight{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.student-page #answerWallSection #answerWall > .answer-card.highlight p{
+  color:var(--st-blue)!important;
+  font-weight:700!important;
+}
+html[data-theme="dark"] .student-page #answerWallSection #answerWall > .answer-card p{color:var(--st-ink)!important}
+html[data-theme="dark"] .student-page #answerWallSection #answerWall > .answer-card.highlight p{color:#a9c6f4!important}
+@media(max-width:600px){
+  .student-page #answerWallSection.answer-wall-section{padding:10px 8px 18px}
+  .student-page #answerWallSection #answerWall.answer-wall{justify-content:flex-start!important;gap:2px 8px!important}
+  .student-page #answerWallSection #answerWall > .answer-card{max-width:100%!important;margin:2px 1px!important;padding:4px 5px!important}
+  .student-page #answerWallSection #answerWall > .answer-card p{font-size:14px!important;line-height:1.55!important}
+}
