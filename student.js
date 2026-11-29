@@ -3,7 +3,7 @@ import { MEDIA_BUCKET } from "./config.js";
 import { api, toast } from "./api.js";
 import { showPresentation } from "./presentation.js";
 const $=id=>document.getElementById(id);
-let room=null,participantToken="",participantId="",currentQuestion=null,heartbeatTimer=null,refreshTimer=null;
+let room=null,participantToken="",participantId="",currentQuestion=null,heartbeatTimer=null,refreshTimer=null,studentRealtimeChannel=null,studentRefreshDebounce=null;
 const params=new URLSearchParams(location.search);
 if(params.get("room"))$("joinCode").value=params.get("room");
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -19,7 +19,9 @@ async function join(code,name){
   if(!ready)throw new Error("This classroom has ended or was deleted.");
   $("joinScreen").classList.add("hidden");$("classroomScreen").classList.remove("hidden");
   if(refreshTimer)clearInterval(refreshTimer);
-  refreshTimer=setInterval(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},4000);
+  startStudentRealtime();
+  // Safety net only; Realtime carries the normal classroom updates.
+  refreshTimer=setInterval(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},20000);
   if(heartbeatTimer)clearInterval(heartbeatTimer);
   heartbeatTimer=setInterval(()=>api("participant_heartbeat",{participantToken}).catch(()=>{}),45000);
  }catch(err){
@@ -30,6 +32,20 @@ async function join(code,name){
  }
 }
 $("joinForm").addEventListener("submit",async e=>{e.preventDefault();$("joinError").textContent="Joining…";try{await join($("joinCode").value.trim(),$("studentName").value.trim());$("joinError").textContent="";}catch(e){$("joinError").textContent=e.message;}});
+function startStudentRealtime(){
+ if(!room)return;
+ if(studentRealtimeChannel)supabase.removeChannel(studentRealtimeChannel);
+ studentRealtimeChannel=supabase.channel("student-room-"+room.id)
+  .on("postgres_changes",{event:"*",schema:"public",table:"classrooms",filter:"id=eq."+room.id},scheduleStudentRefresh)
+  .on("postgres_changes",{event:"*",schema:"public",table:"classroom_content",filter:"classroom_id=eq."+room.id},scheduleStudentRefresh)
+  .on("postgres_changes",{event:"*",schema:"public",table:"questions",filter:"classroom_id=eq."+room.id},scheduleStudentRefresh)
+  .on("postgres_changes",{event:"*",schema:"public",table:"answer_wall_items",filter:"classroom_id=eq."+room.id},scheduleStudentRefresh)
+  .subscribe();
+}
+function scheduleStudentRefresh(){
+ if(studentRefreshDebounce)clearTimeout(studentRefreshDebounce);
+ studentRefreshDebounce=setTimeout(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},180);
+}
 function showEndedClassroom(){
  if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}
  if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}
