@@ -280,3 +280,36 @@ html[data-theme="dark"] .student-page .question-display .answer-card p{
   .student-page .answer-card,
   .student-page .question-display .answer-card{padding:12px 13px}
 }
+
+/* Show every answer without an inner scroll area */
+.student-page .question-display{
+  overflow:visible!important;
+  max-height:none!important;
+  height:auto;
+  align-self:stretch;
+}
+.student-page .question-display .answer-wall-section,
+.student-page .answer-wall-section{
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overflow-x:visible!important;
+}
+.student-page .answer-wall{
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.student-page .answer-card{
+  max-height:none!important;
+}
+@media(max-width:820px){
+  .student-page .question-display .answer-wall-section{
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .student-page .classroom-screen{
+    padding-bottom:220px;
+  }
+}
