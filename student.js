@@ -19,9 +19,9 @@ async function join(code,name){
   if(!ready)throw new Error("This classroom has ended or was deleted.");
   $("joinScreen").classList.add("hidden");$("classroomScreen").classList.remove("hidden");
   if(refreshTimer)clearInterval(refreshTimer);
-  startStudentRealtime();
-  // Safety net only; Realtime carries the normal classroom updates.
-  refreshTimer=setInterval(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},20000);
+  // Fast polling fallback keeps student view in sync without exposing database reads.
+  if(refreshTimer)clearInterval(refreshTimer);
+  refreshTimer=setInterval(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},1200);
   if(heartbeatTimer)clearInterval(heartbeatTimer);
   heartbeatTimer=setInterval(()=>api("participant_heartbeat",{participantToken}).catch(()=>{}),45000);
  }catch(err){
