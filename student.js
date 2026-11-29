@@ -19,9 +19,10 @@ async function join(code,name){
   if(!ready)throw new Error("This classroom has ended or was deleted.");
   $("joinScreen").classList.add("hidden");$("classroomScreen").classList.remove("hidden");
   if(refreshTimer)clearInterval(refreshTimer);
-  // Fast polling fallback keeps student view in sync without exposing database reads.
-  if(refreshTimer)clearInterval(refreshTimer);
-  refreshTimer=setInterval(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},1200);
+  if(studentRealtimeChannel)supabase.removeChannel(studentRealtimeChannel);
+  studentRealtimeChannel=supabase.channel("room:"+room.id).on("broadcast",{event:"classroom_update"},scheduleStudentRefresh).subscribe();
+  // Safety refresh in case a device temporarily loses its realtime connection.
+  refreshTimer=setInterval(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},15000);
   if(heartbeatTimer)clearInterval(heartbeatTimer);
   heartbeatTimer=setInterval(()=>api("participant_heartbeat",{participantToken}).catch(()=>{}),45000);
  }catch(err){
@@ -35,18 +36,14 @@ $("joinForm").addEventListener("submit",async e=>{e.preventDefault();$("joinErro
 function startStudentRealtime(){
  if(!room)return;
  if(studentRealtimeChannel)supabase.removeChannel(studentRealtimeChannel);
- studentRealtimeChannel=supabase.channel("student-room-"+room.id)
-  .on("postgres_changes",{event:"*",schema:"public",table:"classrooms",filter:"id=eq."+room.id},scheduleStudentRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"classroom_content",filter:"classroom_id=eq."+room.id},scheduleStudentRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"questions",filter:"classroom_id=eq."+room.id},scheduleStudentRefresh)
-  .on("postgres_changes",{event:"*",schema:"public",table:"answer_wall_items",filter:"classroom_id=eq."+room.id},scheduleStudentRefresh)
-  .subscribe();
+ studentRealtimeChannel=supabase.channel("room:"+room.id).on("broadcast",{event:"classroom_update"},scheduleStudentRefresh).subscribe();
 }
 function scheduleStudentRefresh(){
  if(studentRefreshDebounce)clearTimeout(studentRefreshDebounce);
  studentRefreshDebounce=setTimeout(()=>{if(room&&participantToken)refresh().catch(err=>toast(err.message,"studentToast"));},180);
 }
 function showEndedClassroom(){
+ if(studentRealtimeChannel){supabase.removeChannel(studentRealtimeChannel);studentRealtimeChannel=null;}
  if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}
  if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}
  participantToken="";participantId="";room=null;currentQuestion=null;
@@ -117,7 +114,7 @@ function renderWall(items){
  $("wallCount").textContent=items.length+" IDEAS";
  $("answerWall").innerHTML=items.map((a,i)=>'<article class="answer-card '+(a.is_highlighted?"highlight":"") + '" style="--tilt:'+(((i%5)-2)*1.1)+'deg"><p>'+escapeHtml(a.text_content||"") + '</p>'+(room?.identities_visible&&a.display_name?'<small>'+escapeHtml(a.display_name)+'</small>':"")+'</article>').join("");
 }
-$("answerForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentQuestion)return;const btn=e.submitter;btn.disabled=true;$("answerFeedback").textContent="Sending…";try{await api("submit_answer",{participantToken,questionId:currentQuestion.id,text:$("answerText").value});$("answerText").value="";$("answerFeedback").textContent="Your answer has been shared.";toast("Answer sent.","studentToast");}catch(e){$("answerFeedback").textContent=e.message;}finally{btn.disabled=false;}});
+$("answerForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentQuestion)return;const btn=e.submitter;btn.disabled=true;$("answerFeedback").textContent="Sending…";try{await api("submit_answer",{participantToken,questionId:currentQuestion.id,text:$("answerText").value});$("answerText").value="";$("answerFeedback").textContent="Your answer has been shared.";toast("Answer sent.","studentToast");refresh().catch(()=>{});}catch(e){$("answerFeedback").textContent=e.message;}finally{btn.disabled=false;}});
 $("expandPresentation").addEventListener("click",()=>$("presentationPanel").classList.toggle("floating"));
 $("fullscreenPresentation").addEventListener("click",()=>{const el=$("presentationPanel");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.();});
 // Student access is intentionally not persisted: every page visit requires the room code.
