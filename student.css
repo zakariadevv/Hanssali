@@ -417,3 +417,187 @@ html[data-theme="dark"] #answerComposer .btn{
   .question-display .answer-card{animation:none}
   #answerComposer .btn{transition:none}
 }
+
+
+/* Restore split presentation + question layout when both are active */
+@media(min-width:751px){
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide){
+    display:grid;
+    grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);
+    align-items:center;
+    justify-content:stretch;
+    gap:clamp(18px,2.4vw,34px);
+    padding:24px clamp(12px,2vw,28px);
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .teacher-content{
+    display:flex;
+    width:100%;
+    min-width:0;
+    flex:none;
+    align-items:center;
+    justify-content:center;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .student-canvas-slide{
+    width:100%;
+    max-width:100%;
+    aspect-ratio:16/9;
+    box-shadow:0 14px 36px rgba(21,43,69,.16);
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display{
+    display:flex;
+    width:100%;
+    min-width:0;
+    min-height:260px;
+    height:100%;
+    max-height:100%;
+    flex:initial;
+    align-self:stretch;
+    justify-content:center;
+    align-items:stretch;
+    padding:clamp(12px,1.8vw,24px);
+    gap:clamp(12px,2vh,20px);
+    overflow:auto;
+    border:1px solid rgba(255,255,255,.78);
+    border-radius:22px;
+    background:rgba(248,246,239,.62);
+    box-shadow:0 16px 42px rgba(28,39,58,.08),inset 0 1px 0 rgba(255,255,255,.78);
+    backdrop-filter:blur(16px) saturate(135%);
+    -webkit-backdrop-filter:blur(16px) saturate(135%);
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-prompt{
+    flex:0 0 auto;
+    padding:10px 6px;
+    font-size:clamp(25px,2.8vw,42px);
+    line-height:1.1;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display .answer-wall-section{
+    width:100%;
+    max-width:100%;
+    max-height:34vh;
+    margin:0 auto;
+    padding:14px;
+    border-radius:16px;
+    background:rgba(255,255,255,.58);
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display .answer-wall{
+    grid-template-columns:1fr;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display .answer-card{
+    min-height:54px;
+    padding:11px 13px;
+  }
+
+  /* Also support uploaded PowerPoint/PDF presentations beside the question */
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)){
+    display:grid;
+    grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);
+    align-items:stretch;
+    gap:clamp(18px,2.4vw,34px);
+    padding:24px clamp(12px,2vw,28px);
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) #presentationPanel{
+    width:100%;
+    min-width:0;
+    min-height:300px;
+    flex:none;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) #teacherContent{
+    display:none;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-display{
+    display:flex;
+    width:100%;
+    min-width:0;
+    min-height:260px;
+    height:100%;
+    flex:initial;
+    align-self:stretch;
+    justify-content:center;
+    padding:clamp(12px,1.8vw,24px);
+    border:1px solid rgba(255,255,255,.78);
+    border-radius:22px;
+    background:rgba(248,246,239,.62);
+    box-shadow:0 16px 42px rgba(28,39,58,.08),inset 0 1px 0 rgba(255,255,255,.78);
+    backdrop-filter:blur(16px) saturate(135%);
+    -webkit-backdrop-filter:blur(16px) saturate(135%);
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-prompt{
+    flex:0 0 auto;
+    font-size:clamp(25px,2.8vw,42px);
+    line-height:1.1;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-display .answer-wall-section{
+    width:100%;
+    max-height:34vh;
+    margin:0 auto;
+    padding:14px;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-display .answer-wall{
+    grid-template-columns:1fr;
+  }
+}
+
+/* When there is no slide, let the question use the full stage again */
+@media(min-width:751px){
+  .stage-content:has(#questionDisplay:not(.hidden)):not(:has(#teacherContent .student-canvas-slide)):not(:has(#presentationPanel:not(.hidden))){
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):not(:has(#teacherContent .student-canvas-slide)):not(:has(#presentationPanel:not(.hidden))) .question-display{
+    width:100%;
+    min-height:0;
+    height:auto;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    padding:8px 0 0;
+  }
+}
+
+/* Small screens: stack slide and question for readable content */
+@media(max-width:750px){
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide),
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)){
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .teacher-content{
+    width:100%;
+    flex:none;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .student-canvas-slide{
+    width:100%;
+    max-width:100%;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display,
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-display{
+    width:100%;
+    height:auto;
+    min-height:0;
+    align-self:stretch;
+    border-radius:18px;
+  }
+  .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) #presentationPanel{
+    width:100%;
+    min-height:240px;
+  }
+}
+
+/* Keep split question panel consistent in dark mode */
+html[data-theme="dark"] .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display,
+html[data-theme="dark"] .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-display{
+  background:rgba(27,38,56,.88);
+  border-color:#43516a;
+  box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .stage-content:has(#questionDisplay:not(.hidden)):has(#teacherContent .student-canvas-slide) .question-display .answer-wall-section,
+html[data-theme="dark"] .stage-content:has(#questionDisplay:not(.hidden)):has(#presentationPanel:not(.hidden)) .question-display .answer-wall-section{
+  background:rgba(24,36,55,.88);
+  border-color:#43516a;
+}
