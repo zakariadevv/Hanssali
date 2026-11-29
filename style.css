@@ -198,3 +198,28 @@ html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::pla
 html[data-theme="dark"] label{color:#bdc9d9}
 html[data-theme="dark"] .theme-toggle{background:#202d40;color:#eaf1fb;border-color:#52637a}
 html[data-theme="dark"] .theme-toggle:hover{background:#30435c}
+
+
+/* HANSALI homepage — clearer feature discovery and responsive rhythm */
+.feature-strip{max-width:1440px;margin:0 auto;padding:92px 9vw 104px;display:grid;grid-template-columns:1.1fr repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.feature-intro{padding:24px 28px 24px 0;align-self:center}
+.feature-intro h2{font-size:clamp(42px,5vw,66px);line-height:.94;letter-spacing:-.075em;margin:22px 0 18px}
+.feature-intro h2 em{font-family:Georgia,serif;font-weight:400;font-style:italic;background:linear-gradient(110deg,#719bd7,#aeb8c9 48%,#d6aecd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feature-intro>p:last-child{max-width:330px;color:#687485;font-size:14px;line-height:1.8}
+.feature-card{min-height:270px;padding:22px 20px 20px;border:1px solid var(--line);background:rgba(255,255,255,.48);display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.feature-card:hover{transform:translateY(-5px);border-color:#9aafd0;background:rgba(255,255,255,.8)}
+.feature-number{font:9px var(--mono);letter-spacing:.12em;color:#8993a0}
+.feature-symbol{height:76px;display:flex;align-items:center;font:52px/1 Georgia,serif;color:#8ba6d2}
+.feature-card h3{font-size:19px;letter-spacing:-.045em;margin:6px 0 10px}
+.feature-card p{font-size:12px;line-height:1.75;color:#6b7788;margin:0 0 22px}
+.feature-card a{margin-top:auto;padding-bottom:5px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.04em}
+.feature-card a span{margin-left:8px;color:#789bd1}
+html[data-theme="dark"] .feature-intro>p:last-child,html[data-theme="dark"] .feature-card p{color:#b5c1d1}
+html[data-theme="dark"] .feature-card{background:#182437;border-color:#354258}
+html[data-theme="dark"] .feature-card:hover{background:#202f45;border-color:#61799b}
+html[data-theme="dark"] .feature-number{color:#aebbd0}
+html[data-theme="dark"] .feature-card h3{color:#f1f5fb}
+html[data-theme="dark"] .feature-card a{color:#dce8f8;border-color:#53637a}
+@media(max-width:1050px){.feature-strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:70px 6vw 80px}.feature-intro{grid-column:1/-1;padding:0 0 12px}.feature-intro h2 br{display:none}}
+@media(max-width:650px){.feature-strip{grid-template-columns:1fr;padding:55px 22px 65px;gap:10px}.feature-intro h2{font-size:48px}.feature-card{min-height:210px;padding:19px}.feature-symbol{height:58px;font-size:42px}.hero-actions{gap:18px;flex-wrap:wrap}.hero-foot{gap:12px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
